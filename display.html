@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <title>Display</title>
+    <link rel="stylesheet" href="styles/display.css" />
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <p class="expression" id="expression" aria-live="polite"></p>
+      <div class="result-wrap">
+        <span class="result" id="result">—</span>
+      </div>
+      <p class="sub" id="subline">Waiting for controller…</p>
+    </div>
+    <p class="hint-corner" id="hintCorner"><kbd>Esc</kbd> exits fullscreen</p>
+    <script src="renderer/display.js" defer></script>
+  </body>
+</html>

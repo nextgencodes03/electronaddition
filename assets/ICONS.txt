@@ -1,0 +1,6 @@
+Optional application icons (improves taskbar / window chrome):
+
+- `icon.png` — square PNG (256×256 or 512×512)
+- `icon.ico` — Windows `.ico` (Electron prefers this on Windows when present)
+
+If these files exist, `main.js` loads them automatically for both windows.

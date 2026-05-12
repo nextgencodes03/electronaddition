@@ -1,0 +1,19 @@
+{
+  "name": "electronaddition",
+  "version": "1.0.0",
+  "description": "Dual-display calculator: controller on laptop, live results on TV/second monitor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "dual-display",
+    "calculator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

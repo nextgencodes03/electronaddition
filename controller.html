@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <title>Controller</title>
+    <link rel="stylesheet" href="styles/controller.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Dual Display Calculator</h1>
+          <p class="subtitle">Control on this screen — results on the TV in real time</p>
+        </div>
+        <div class="status-pill" id="statusPill" data-variant="idle">
+          <span class="dot" id="statusDot" aria-hidden="true"></span>
+          <span id="statusText">Checking displays…</span>
+        </div>
+      </header>
+
+      <div class="warning" id="layoutWarning" hidden></div>
+
+      <main class="card">
+        <div class="inputs">
+          <label class="field">
+            <span>Number 1</span>
+            <input id="num1" type="text" inputmode="decimal" autocomplete="off" placeholder="0" />
+          </label>
+          <label class="field">
+            <span>Number 2</span>
+            <input id="num2" type="text" inputmode="decimal" autocomplete="off" placeholder="0" />
+          </label>
+        </div>
+
+        <div class="ops" role="group" aria-label="Operations">
+          <button type="button" class="op-btn" data-op="add" title="Add (also +)">Add</button>
+          <button type="button" class="op-btn" data-op="subtract" title="Subtract (also −)">Subtract</button>
+          <button type="button" class="op-btn" data-op="multiply" title="Multiply (also *)">Multiply</button>
+          <button type="button" class="op-btn" data-op="divide" title="Divide (also /)">Divide</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="ghost" id="resetBtn">Reset</button>
+          <button type="button" class="primary" id="repeatBtn" title="Repeat last operation (Enter)">
+            Repeat last
+          </button>
+        </div>
+
+        <p class="hint" id="localResult" aria-live="polite"></p>
+
+        <section class="history" aria-labelledby="histTitle">
+          <div class="history-head">
+            <h2 id="histTitle">Recent operations</h2>
+            <button type="button" class="linkish" id="clearHistory">Clear</button>
+          </div>
+          <ol class="history-list" id="historyList"></ol>
+        </section>
+
+        <footer class="footer">
+          <label class="toggle">
+            <input type="checkbox" id="alwaysOnTop" />
+            <span>TV window always on top</span>
+          </label>
+          <p class="keys">
+            Shortcuts: <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> · <kbd>Enter</kbd> repeats last ·
+            <kbd>Esc</kbd> clears focus
+          </p>
+        </footer>
+      </main>
+    </div>
+    <script src="renderer/controller.js" defer></script>
+  </body>
+</html>
